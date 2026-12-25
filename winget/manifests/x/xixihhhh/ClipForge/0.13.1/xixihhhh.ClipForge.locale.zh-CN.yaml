@@ -1,0 +1,20 @@
+# Created with Open AI Video Suite release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.locale.1.6.0.schema.json
+
+PackageIdentifier: xixihhhh.ClipForge
+PackageVersion: 0.13.1
+PackageLocale: zh-CN
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/zh.html
+PublisherSupportUrl: https://github.com/xixihhhh/clipforge/issues
+PackageName: ClipForge
+PackageUrl: https://xixihhhh.github.io/clipforge/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/clipforge/blob/main/LICENSE
+ShortDescription: 开源本地优先 AI 带货短视频与 UGC 工厂，无水印、商品原图不变形。
+Description: >-
+  ClipForge 是一款开源、本地优先的 AI 带货短视频与 UGC 工厂：上传商品图或导入 shot-manifest.json v1.0，
+  自动提炼卖点、锁定商品原图不变形、叠加动效贴片与本地配音，批量生成 N×M 变体与可编辑剪映草稿。
+ReleaseNotesUrl: https://github.com/xixihhhh/clipforge/releases/tag/v0.13.1
+ManifestType: locale
+ManifestVersion: 1.6.0

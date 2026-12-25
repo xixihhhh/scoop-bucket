@@ -1,0 +1,30 @@
+# Created with Open AI Video Suite release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+
+PackageIdentifier: xixihhhh.ClipForge
+PackageVersion: 0.13.1
+PackageLocale: en-US
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/
+PublisherSupportUrl: https://github.com/xixihhhh/clipforge/issues
+PackageName: ClipForge
+PackageUrl: https://xixihhhh.github.io/clipforge/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/clipforge/blob/main/LICENSE
+ShortDescription: Local-first AI e-commerce and UGC short-video factory — zero watermark, product-faithful.
+Description: >-
+  ClipForge is an open-source, local-first AI e-commerce and UGC short-video factory.
+  Turn product photos, links, topics, or shot-manifest.json v1.0 timelines into product-locked
+  vertical videos, N×M A/B variant matrices, and editable Jianying/CapCut drafts with zero watermark.
+Moniker: clipforge
+Tags:
+- ai
+- video
+- ffmpeg
+- ecommerce
+- short-video
+- local-first
+- open-source
+ReleaseNotesUrl: https://github.com/xixihhhh/clipforge/releases/tag/v0.13.1
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

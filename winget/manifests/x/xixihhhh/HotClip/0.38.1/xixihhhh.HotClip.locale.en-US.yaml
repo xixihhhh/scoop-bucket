@@ -1,0 +1,31 @@
+# Created with Open AI Video Suite release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+
+PackageIdentifier: xixihhhh.HotClip
+PackageVersion: 0.38.1
+PackageLocale: en-US
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/
+PublisherSupportUrl: https://github.com/xixihhhh/hotclip/issues
+PackageName: HotClip
+PackageUrl: https://xixihhhh.github.io/hotclip/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/hotclip/blob/main/LICENSE
+ShortDescription: Local-first open-source AI highlight clipper for podcasts, livestreams, and long videos.
+Description: >-
+  HotClip is a free, local-first open-source Opus Clip alternative. It combines local ASR,
+  live-chat/danmaku heat, and a 10-signal multimodal evidence chain to turn long videos and
+  livestream replays into 9:16 vertical shorts with dynamic captions, Jianying drafts, FCPXML v1.10,
+  and shot-manifest.json v1.0 export.
+Moniker: hotclip
+Tags:
+- ai
+- video
+- clipping
+- opus-clip-alternative
+- ffmpeg
+- local-first
+- open-source
+ReleaseNotesUrl: https://github.com/xixihhhh/hotclip/releases/tag/v0.38.1
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

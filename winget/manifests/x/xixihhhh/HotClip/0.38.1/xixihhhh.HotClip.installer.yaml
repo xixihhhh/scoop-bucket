@@ -1,0 +1,16 @@
+# Created with Open AI Video Suite release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+
+PackageIdentifier: xixihhhh.HotClip
+PackageVersion: 0.38.1
+Platform:
+- Windows.Desktop
+InstallerType: nullsoft
+Scope: user
+UpgradeBehavior: install
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/xixihhhh/hotclip/releases/download/v0.38.1/HotClip-0.38.1-win-x64.exe
+  InstallerSha256: F2865A9A1C1CA7BAF52DE4D32B4A5C5FD16CE926CB945F66B962C120A4A5F68E
+ManifestType: installer
+ManifestVersion: 1.6.0

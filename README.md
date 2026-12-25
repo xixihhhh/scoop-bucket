@@ -1,0 +1,67 @@
+# Scoop Bucket for Open AI Video Suite (`xixihhhh/scoop-bucket`)
+
+Official [Scoop](https://scoop.sh) bucket (plus ready-to-submit [WinGet](./winget/) manifests) for Windows desktop apps in the [Open AI Video Suite](https://xixihhhh.github.io/) by [xixihhhh](https://github.com/xixihhhh).
+
+[Open AI Video Suite](https://xixihhhh.github.io/zh.html)（开源本地优先 AI 视频工具套件）的官方 Windows Scoop 仓库（附即用 WinGet 清单模板）。
+
+---
+
+## Available Apps / 包含应用
+
+| Manifest | Application | Packaging | Version | License |
+| :--- | :--- | :--- | :--- | :--- |
+| `hotclip` | **[HotClip](https://github.com/xixihhhh/hotclip)** | Official Portable ZIP (`HotClip-0.38.1-win-x64.zip`) | `0.38.1` | AGPL-3.0 |
+| `clipforge` | **[ClipForge](https://github.com/xixihhhh/clipforge)** | Extracted Electron NSIS (`ClipForge.Setup.0.13.1.exe`) | `0.13.1` | AGPL-3.0 |
+
+> Looking for **[Dramake](https://github.com/xixihhhh/ai-short-drama-skill)** (AI short-drama director skill)? Install it via `npx skills add xixihhhh/ai-short-drama-skill --skill dramake-en` (or `--skill dramake` for Chinese).
+> macOS users can install ClipForge and HotClip via **[xixihhhh/homebrew-tap](https://github.com/xixihhhh/homebrew-tap)**.
+
+---
+
+## Quick Install / 快速安装
+
+```powershell
+# Add the bucket / 添加仓库
+scoop bucket add xixihhhh https://github.com/xixihhhh/scoop-bucket
+
+# Install HotClip and/or ClipForge / 安装应用
+scoop install xixihhhh/hotclip
+scoop install xixihhhh/clipforge
+```
+
+### Upgrade / 升级
+
+```powershell
+scoop update
+scoop update hotclip clipforge
+```
+
+### Uninstall / 卸载
+
+```powershell
+scoop uninstall hotclip clipforge
+```
+
+---
+
+## Windows SmartScreen Note / 首次启动提示
+
+Both applications are open-source community builds and do not yet use a commercial EV Authenticode certificate (SignPath Foundation application in progress). If Windows Defender SmartScreen shows a warning on first launch, click **"More info" → "Run anyway"**.
+
+两款桌面端均为开源自构建版本，尚未签名（正在申请 SignPath 免费开源代码签名）。如首次启动弹出 Windows SmartScreen 提示，点击「更多信息」→「仍要运行」即可。
+
+---
+
+## WinGet Manifests / WinGet 提交模板
+
+Ready-to-submit `microsoft/winget-pkgs` v1.6.0 manifests and submission instructions are included under [`winget/`](./winget/README.md).
+
+---
+
+## Automatic Release Sync / 自动版本同步
+
+This bucket runs [`.github/workflows/sync-releases.yml`](./.github/workflows/sync-releases.yml) daily (and via manual dispatch) using [`scripts/sync_manifests.py`](./scripts/sync_manifests.py) to read the latest GitHub Release versions and official SHA256 digests from `xixihhhh/clipforge` and `xixihhhh/hotclip`, validate JSON schemas, and commit updates automatically.
+
+## License
+
+Bucket manifests and sync scripts in this repository are licensed under the [MIT License](./LICENSE). Each installed application remains governed by its own upstream license (AGPL-3.0).

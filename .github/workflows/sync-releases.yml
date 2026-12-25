@@ -1,0 +1,48 @@
+name: Sync Scoop Manifests with Latest Releases
+
+on:
+  schedule:
+    # Daily at 03:29 UTC
+    - cron: "29 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-scoop-manifests
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout scoop bucket
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync manifests and verify SHA256 digests
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync_manifests.py
+
+      - name: Validate JSON syntax and required fields
+        run: python3 scripts/sync_manifests.py --validate-only
+
+      - name: Commit and push updated manifests
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          if git diff --quiet bucket/; then
+            echo "No effective changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bucket/*.json
+          git commit -m "chore(bucket): update ${{ steps.sync.outputs.summary }}"
+          git push

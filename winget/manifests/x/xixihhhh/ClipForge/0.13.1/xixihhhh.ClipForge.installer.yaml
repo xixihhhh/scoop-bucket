@@ -1,0 +1,16 @@
+# Created with Open AI Video Suite release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+
+PackageIdentifier: xixihhhh.ClipForge
+PackageVersion: 0.13.1
+Platform:
+- Windows.Desktop
+InstallerType: nullsoft
+Scope: user
+UpgradeBehavior: install
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/xixihhhh/clipforge/releases/download/v0.13.1/ClipForge.Setup.0.13.1.exe
+  InstallerSha256: 508ED740B639631A1CF993077655ECBD26D9E1C5D1B855AB6013F7F45C00D9FB
+ManifestType: installer
+ManifestVersion: 1.6.0

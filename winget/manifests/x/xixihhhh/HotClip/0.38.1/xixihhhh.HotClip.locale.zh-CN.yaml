@@ -1,0 +1,20 @@
+# Created with Open AI Video Suite release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.locale.1.6.0.schema.json
+
+PackageIdentifier: xixihhhh.HotClip
+PackageVersion: 0.38.1
+PackageLocale: zh-CN
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/zh.html
+PublisherSupportUrl: https://github.com/xixihhhh/hotclip/issues
+PackageName: HotClip
+PackageUrl: https://xixihhhh.github.io/hotclip/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/hotclip/blob/main/LICENSE
+ShortDescription: 本地优先的开源 AI 剪辑与直播切片工具，零水印、支持 9:16 自动构图与动态字幕。
+Description: >-
+  HotClip 是免费开源的本地 Opus Clip 替代方案：融合本地 ASR、弹幕热度与 10 路多模态证据链，
+  将长视频、直播回放与播客一键切成 9:16 爆款竖屏短视频，支持导出剪映草稿、FCPXML v1.10 与 shot-manifest.json v1.0。
+ReleaseNotesUrl: https://github.com/xixihhhh/hotclip/releases/tag/v0.38.1
+ManifestType: locale
+ManifestVersion: 1.6.0
