@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Sync Scoop bucket manifests (and optional WinGet manifest templates) with latest GitHub Releases.
+"""Sync Scoop bucket manifests with latest GitHub Releases.
 
-Zero third-party dependencies. Reads GitHub Release asset `digest` (sha256:...) first,
-with streaming download fallback when `digest` is unavailable.
+Zero third-party dependencies. Reads SHA256SUMS.txt (when configured) or GitHub Release
+asset `digest` (sha256:...) first, with streaming download fallback when unavailable.
 """
 
 from __future__ import annotations
@@ -16,24 +16,48 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 BUCKET_DIR = ROOT / "bucket"
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
-TARGETS = [
+TARGETS: List[Dict[str, Any]] = [
     {
         "manifest": "hotclip",
         "repo": "xixihhhh/hotclip",
-        "asset_template": "HotClip-{version}-win-x64.zip",
-        "url_suffix": "",
+        "architectures": {
+            "64bit": {
+                "asset_template": "HotClip-{version}-win-x64.zip",
+                "url_suffix": "",
+            },
+        },
     },
     {
         "manifest": "clipforge",
         "repo": "xixihhhh/clipforge",
-        "asset_template": "ClipForge.Setup.{version}.exe",
-        "url_suffix": "#/dl.7z",
+        "architectures": {
+            "64bit": {
+                "asset_template": "ClipForge.Setup.{version}.exe",
+                "url_suffix": "#/dl.7z",
+            },
+        },
+    },
+    {
+        "manifest": "muxgate",
+        "repo": "xixihhhh/muxgate",
+        "checksums_asset": "SHA256SUMS.txt",
+        "architectures": {
+            "64bit": {
+                "asset_template": "muxgate_{version}_windows_amd64.zip",
+                "url_suffix": "",
+            },
+            "arm64": {
+                "asset_template": "muxgate_{version}_windows_arm64.zip",
+                "url_suffix": "",
+                "optional": True,
+            },
+        },
     },
 ]
 
@@ -57,6 +81,24 @@ def fetch_latest_release(repo: str) -> Dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
+def fetch_text(url: str) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": "xixihhhh-scoop-bucket-sync/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return resp.read().decode("utf-8")
+
+
+def parse_checksums(text: str) -> Dict[str, str]:
+    result: Dict[str, str] = {}
+    for line in text.splitlines():
+        parts = line.strip().split()
+        if len(parts) >= 2:
+            digest = parts[0].strip().lower()
+            filename = parts[-1].lstrip("*")
+            if SHA256_RE.match(digest):
+                result[filename] = digest
+    return result
+
+
 def compute_remote_sha256(url: str) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": "xixihhhh-scoop-bucket-sync/1.0"})
     digest = hashlib.sha256()
@@ -69,37 +111,50 @@ def compute_remote_sha256(url: str) -> str:
     return digest.hexdigest()
 
 
-def extract_sha256(asset: Dict, allow_download: bool) -> str:
+def extract_sha256(asset: Dict, checksums: Dict[str, str], allow_download: bool) -> str:
+    name = asset.get("name") or ""
+    if name in checksums:
+        return checksums[name]
+
     raw_digest = asset.get("digest") or ""
     if isinstance(raw_digest, str) and raw_digest.startswith("sha256:"):
         candidate = raw_digest.split(":", 1)[1].strip().lower()
         if SHA256_RE.match(candidate):
             return candidate
+
     if allow_download:
         download_url = asset.get("browser_download_url")
         if download_url:
-            print(f"  [fallback] computing sha256 by streaming {asset['name']}...", file=sys.stderr)
+            print(f"  [fallback] computing sha256 by streaming {name}...", file=sys.stderr)
             return compute_remote_sha256(download_url)
+
     raise RuntimeError(
-        f"Asset {asset.get('name')} has no valid sha256 digest in GitHub API response"
+        f"Asset {name} has no valid sha256 digest in SHA256SUMS or GitHub API response"
     )
 
 
 def update_manifest(
-    path: Path, new_version: str, new_url: str, new_hash: str, dry_run: bool
+    path: Path,
+    new_version: str,
+    arch_updates: Dict[str, Tuple[str, str]],
+    dry_run: bool,
 ) -> Tuple[bool, str]:
     data = json.loads(path.read_text(encoding="utf-8"))
     old_version = str(data.get("version", ""))
-    arch64 = data.setdefault("architecture", {}).setdefault("64bit", {})
-    old_url = arch64.get("url", "")
-    old_hash = str(arch64.get("hash", "")).lower()
+    arch_map = data.setdefault("architecture", {})
 
-    if old_version == new_version and old_url == new_url and old_hash == new_hash:
+    changed = old_version != new_version
+    for arch_key, (new_url, new_hash) in arch_updates.items():
+        entry = arch_map.setdefault(arch_key, {})
+        if entry.get("url", "") != new_url or str(entry.get("hash", "")).lower() != new_hash:
+            changed = True
+        entry["url"] = new_url
+        entry["hash"] = new_hash
+
+    if not changed:
         return False, old_version
 
     data["version"] = new_version
-    arch64["url"] = new_url
-    arch64["hash"] = new_hash
     if not dry_run:
         path.write_text(json.dumps(data, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
     return True, old_version
@@ -112,15 +167,18 @@ def validate_all_manifests() -> None:
         missing = required_keys - set(data.keys())
         if missing:
             raise RuntimeError(f"{manifest_path.name} missing required fields: {sorted(missing)}")
-        arch64 = data["architecture"].get("64bit")
-        if not isinstance(arch64, dict):
+        architecture = data["architecture"]
+        if not isinstance(architecture, dict) or not isinstance(architecture.get("64bit"), dict):
             raise RuntimeError(f"{manifest_path.name} missing architecture.64bit")
-        url = arch64.get("url", "")
-        digest = arch64.get("hash", "")
-        if not url.startswith("https://github.com/xixihhhh/"):
-            raise RuntimeError(f"{manifest_path.name} unexpected url: {url}")
-        if not SHA256_RE.match(digest):
-            raise RuntimeError(f"{manifest_path.name} invalid sha256 hash: {digest}")
+        for arch_key, arch_cfg in architecture.items():
+            if not isinstance(arch_cfg, dict):
+                raise RuntimeError(f"{manifest_path.name} invalid architecture.{arch_key}")
+            url = arch_cfg.get("url", "")
+            digest = arch_cfg.get("hash", "")
+            if not url.startswith("https://github.com/xixihhhh/"):
+                raise RuntimeError(f"{manifest_path.name} unexpected {arch_key} url: {url}")
+            if not SHA256_RE.match(digest):
+                raise RuntimeError(f"{manifest_path.name} invalid {arch_key} sha256 hash: {digest}")
 
 
 def write_github_output(updates: List[str]) -> None:
@@ -171,24 +229,60 @@ def main() -> int:
             print(f"[warn] skipping {repo}: empty tag_name", file=sys.stderr)
             continue
 
-        expected_name = target["asset_template"].format(version=version)
         assets = release.get("assets") or []
-        asset: Optional[Dict] = next((a for a in assets if a.get("name") == expected_name), None)
-        if not asset:
-            print(
-                f"[warn] {repo} {tag} missing expected asset {expected_name}; skipping update",
-                file=sys.stderr,
+        asset_by_name = {a.get("name"): a for a in assets if a.get("name")}
+
+        checksums: Dict[str, str] = {}
+        checksums_name = target.get("checksums_asset")
+        if checksums_name and checksums_name in asset_by_name:
+            cs_url = asset_by_name[checksums_name].get("browser_download_url")
+            if cs_url:
+                try:
+                    checksums = parse_checksums(fetch_text(cs_url))
+                except urllib.error.URLError as exc:
+                    print(
+                        f"[warn] failed to fetch {checksums_name} for {repo}: {exc}; falling back to asset digest",
+                        file=sys.stderr,
+                    )
+
+        arch_updates: Dict[str, Tuple[str, str]] = {}
+        missing_required = False
+        for arch_key, arch_spec in target["architectures"].items():
+            expected_name = arch_spec["asset_template"].format(version=version)
+            asset: Optional[Dict] = asset_by_name.get(expected_name)
+            if not asset:
+                if arch_spec.get("optional"):
+                    print(
+                        f"[warn] {repo} {tag} missing optional {arch_key} asset {expected_name}; skipping arch",
+                        file=sys.stderr,
+                    )
+                    continue
+                print(
+                    f"[warn] {repo} {tag} missing expected asset {expected_name}; skipping update",
+                    file=sys.stderr,
+                )
+                missing_required = True
+                break
+
+            sha256 = extract_sha256(
+                asset, checksums=checksums, allow_download=not args.no_download_fallback
             )
+            download_url = (
+                f"https://github.com/{repo}/releases/download/{tag}/{expected_name}"
+                f"{arch_spec.get('url_suffix', '')}"
+            )
+            arch_updates[arch_key] = (download_url, sha256)
+
+        if missing_required or "64bit" not in arch_updates:
             continue
 
-        sha256 = extract_sha256(asset, allow_download=not args.no_download_fallback)
-        download_url = f"https://github.com/{repo}/releases/download/{tag}/{expected_name}{target['url_suffix']}"
         changed, old_ver = update_manifest(
-            manifest_path, version, download_url, sha256, dry_run=args.dry_run
+            manifest_path, version, arch_updates, dry_run=args.dry_run
         )
         if changed:
             prefix = "[dry-run] would update" if args.dry_run else "[updated]"
-            print(f"{prefix} {manifest_name}: {old_ver} -> {version} ({sha256[:12]}...)")
+            sha_preview = arch_updates["64bit"][1][:12]
+            print(f"{prefix} {manifest_name}: {old_ver} -> {version} ({sha_preview}...)")
             updates.append(f"{manifest_name} {version}")
         else:
             print(f"[ok] {manifest_name} is already up to date ({version})")
