@@ -1,12 +1,12 @@
 {
-    "version": "0.13.1",
+    "version": "0.13.2",
     "description": "Local-first AI e-commerce and UGC short-video factory — self-hosted, zero watermark, product-faithful",
     "homepage": "https://xixihhhh.github.io/clipforge/",
     "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/xixihhhh/clipforge/releases/download/v0.13.1/ClipForge.Setup.0.13.1.exe#/dl.7z",
-            "hash": "508ed740b639631a1cf993077655ecbd26d9e1c5d1b855ab6013f7f45c00d9fb",
+            "url": "https://github.com/xixihhhh/clipforge/releases/download/v0.13.2/ClipForge.Setup.0.13.2.exe#/dl.7z",
+            "hash": "b624ada187ff08ac36eea17dcffdd83a3d31ecec1276364554958f59bbfa00cb",
             "pre_install": [
                 "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
                 "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\" -Force -Recurse -ErrorAction SilentlyContinue"
