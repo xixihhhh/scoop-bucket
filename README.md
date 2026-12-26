@@ -10,12 +10,12 @@ Official [Scoop](https://scoop.sh) bucket (plus ready-to-submit [WinGet](./winge
 
 | Manifest | Application | Packaging | Version | License |
 | :--- | :--- | :--- | :--- | :--- |
-| `muxgate` | **[MuxGate](https://github.com/xixihhhh/muxgate)** | Single-binary CLI ZIP (`windows_amd64.zip` + `windows_arm64.zip`) | `0.2.0` | MIT |
+| `muxgate` | **[MuxGate](https://github.com/xixihhhh/muxgate)** | Single-binary CLI ZIP (`windows_amd64.zip` + `windows_arm64.zip`) | `0.3.0` | MIT |
 | `hotclip` | **[HotClip](https://github.com/xixihhhh/hotclip)** | Official Portable ZIP (`HotClip-0.39.0-win-x64.zip`) | `0.39.0` | AGPL-3.0 |
 | `clipforge` | **[ClipForge](https://github.com/xixihhhh/clipforge)** | Extracted Electron NSIS (`ClipForge.Setup.0.13.2.exe`) | `0.13.2` | AGPL-3.0 |
 
 > Looking for **[Dramake](https://github.com/xixihhhh/ai-short-drama-skill)** (AI short-drama director skill)? Install it via `npx skills add xixihhhh/ai-short-drama-skill --skill dramake-en` (or `--skill dramake` for Chinese).
-> macOS & Linux users can install MuxGate, ClipForge, and HotClip via **[xixihhhh/homebrew-tap](https://github.com/xixihhhh/homebrew-tap)**.
+> macOS & Linux users can install MuxGate, MCPTape, UIProof, CutBridge, ClipForge, and HotClip via **[xixihhhh/homebrew-tap](https://github.com/xixihhhh/homebrew-tap)**.
 
 ---
 
