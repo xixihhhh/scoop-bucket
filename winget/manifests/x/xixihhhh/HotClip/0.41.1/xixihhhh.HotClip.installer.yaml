@@ -1,0 +1,16 @@
+# Created with xixihhhh Studio release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
+
+PackageIdentifier: xixihhhh.HotClip
+PackageVersion: 0.41.1
+Platform:
+- Windows.Desktop
+InstallerType: nullsoft
+Scope: user
+UpgradeBehavior: install
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/xixihhhh/hotclip/releases/download/v0.41.1/HotClip-0.41.1-win-x64.exe
+  InstallerSha256: 4EFDDD83D3EC7351DFF7D697C7D5FC871D0D4B4EDE934D3FB7E34CD305E65577
+ManifestType: installer
+ManifestVersion: 1.28.0
