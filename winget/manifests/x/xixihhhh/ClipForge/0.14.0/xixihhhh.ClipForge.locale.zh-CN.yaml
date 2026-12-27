@@ -1,0 +1,19 @@
+# Created with xixihhhh Studio release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.locale.1.28.0.schema.json
+
+PackageIdentifier: xixihhhh.ClipForge
+PackageVersion: 0.14.0
+PackageLocale: zh-CN
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/zh.html
+PublisherSupportUrl: https://github.com/xixihhhh/clipforge/issues
+PackageName: ClipForge
+PackageUrl: https://xixihhhh.github.io/clipforge/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/clipforge/blob/v0.14.0/LICENSE
+ShortDescription: 面向商品演示和短视频制作的本地编辑工具。
+Description: >-
+  从商品图片或镜头清单开始，预览竖屏剪辑的不同版本，再导出可编辑草稿。接入外部模型服务可能产生费用。
+ReleaseNotesUrl: https://github.com/xixihhhh/clipforge/releases/tag/v0.14.0
+ManifestType: locale
+ManifestVersion: 1.28.0

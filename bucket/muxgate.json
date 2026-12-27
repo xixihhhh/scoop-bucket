@@ -1,16 +1,16 @@
 {
-    "version": "0.4.0",
+    "version": "0.5.0",
     "description": "Media job gateway with a local dry run, project-level request deduplication, cache and estimated budget checks",
     "homepage": "https://xixihhhh.github.io/muxgate/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/xixihhhh/muxgate/releases/download/v0.4.0/muxgate_0.4.0_windows_amd64.zip",
-            "hash": "899b02cfef3f14533d0806a1dfddc8f2a112f89968af8e4a1bb90a1037ddd387"
+            "url": "https://github.com/xixihhhh/muxgate/releases/download/v0.5.0/muxgate_0.5.0_windows_amd64.zip",
+            "hash": "1b63e6171b2685b5b0f57e63d106a134c1bc60b7c2035a49f71380c43b125070"
         },
         "arm64": {
-            "url": "https://github.com/xixihhhh/muxgate/releases/download/v0.4.0/muxgate_0.4.0_windows_arm64.zip",
-            "hash": "0c73d84bd84772c50e52bee2f3377e50c0288b75f57b953c56af9a4c07b70571"
+            "url": "https://github.com/xixihhhh/muxgate/releases/download/v0.5.0/muxgate_0.5.0_windows_arm64.zip",
+            "hash": "80364c833a9288bcbf95cccd666c706546e20e394d01fa0cdf47e7c674b426b4"
         }
     },
     "bin": "muxgate.exe",

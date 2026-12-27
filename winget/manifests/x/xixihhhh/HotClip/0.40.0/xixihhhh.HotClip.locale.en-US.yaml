@@ -1,0 +1,28 @@
+# Created with xixihhhh Studio release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultlocale.1.28.0.schema.json
+
+PackageIdentifier: xixihhhh.HotClip
+PackageVersion: 0.40.0
+PackageLocale: en-US
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/
+PublisherSupportUrl: https://github.com/xixihhhh/hotclip/issues
+PackageName: HotClip
+PackageUrl: https://xixihhhh.github.io/hotclip/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/hotclip/blob/v0.40.0/LICENSE
+ShortDescription: Local highlight editing for podcasts, streams and long videos.
+Description: >-
+  Review transcript and chat signals, choose highlight ranges and export subtitled clips or an editable timeline. Local transcription requires a model. Optional remote providers may charge for use.
+Moniker: hotclip
+Tags:
+- ai
+- video
+- clipping
+- opus-clip-alternative
+- ffmpeg
+- local-first
+- open-source
+ReleaseNotesUrl: https://github.com/xixihhhh/hotclip/releases/tag/v0.40.0
+ManifestType: defaultLocale
+ManifestVersion: 1.28.0

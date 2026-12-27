@@ -1,0 +1,16 @@
+# Created with xixihhhh Studio release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
+
+PackageIdentifier: xixihhhh.ClipForge
+PackageVersion: 0.14.0
+Platform:
+- Windows.Desktop
+InstallerType: nullsoft
+Scope: user
+UpgradeBehavior: install
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/xixihhhh/clipforge/releases/download/v0.14.0/ClipForge.Setup.0.14.0.exe
+  InstallerSha256: 22532F14FB8FA4C2642DDBF02E13515696D30CC4AABF5CCE54AD095108828EB3
+ManifestType: installer
+ManifestVersion: 1.28.0

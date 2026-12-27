@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -77,8 +78,23 @@ def github_headers() -> Dict[str, str]:
 def fetch_latest_release(repo: str) -> Dict:
     url = f"https://api.github.com/repos/{repo}/releases/latest"
     req = urllib.request.Request(url, headers=github_headers())
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                release = json.load(resp)
+            break
+        except urllib.error.URLError:
+            if attempt == 3:
+                raise
+            time.sleep(2 ** attempt)
+    tag = release.get("tag_name", "")
+    if release.get("draft") or release.get("prerelease") or not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
+        raise ValueError(f"Expected a stable vX.Y.Z release for {repo}")
+    for asset in release["assets"]:
+        expected = f"https://github.com/{repo}/releases/download/{tag}/{asset['name']}"
+        if asset.get("browser_download_url") != expected or asset.get("state") != "uploaded":
+            raise ValueError(f"Unexpected release asset for {repo} {tag}")
+    return release
 
 
 def fetch_text(url: str) -> str:
@@ -114,6 +130,8 @@ def compute_remote_sha256(url: str) -> str:
 def extract_sha256(asset: Dict, checksums: Dict[str, str], allow_download: bool) -> str:
     name = asset.get("name") or ""
     if name in checksums:
+        if asset.get("digest") and asset["digest"] != "sha256:" + checksums[name]:
+            raise ValueError(f"Release checksum disagrees with the GitHub digest for {name}")
         return checksums[name]
 
     raw_digest = asset.get("digest") or ""
@@ -187,7 +205,6 @@ def write_github_output(updates: List[str]) -> None:
         return
     with open(output_path, "a", encoding="utf-8") as fh:
         fh.write(f"changed={'true' if updates else 'false'}\n")
-        fh.write(f"summary={', '.join(updates)}\n")
 
 
 def main() -> int:
@@ -223,11 +240,8 @@ def main() -> int:
             print(f"[error] failed to fetch latest release for {repo}: {exc}", file=sys.stderr)
             return 1
 
-        tag = (release.get("tag_name") or "").strip()
-        version = tag[1:] if tag.startswith("v") else tag
-        if not version:
-            print(f"[warn] skipping {repo}: empty tag_name", file=sys.stderr)
-            continue
+        tag = release["tag_name"]
+        version = tag[1:]
 
         assets = release.get("assets") or []
         asset_by_name = {a.get("name"): a for a in assets if a.get("name")}
