@@ -1,12 +1,12 @@
 {
-    "version": "0.13.2",
-    "description": "Local-first AI e-commerce and UGC short-video factory — self-hosted, zero watermark, product-faithful",
+    "version": "0.13.3",
+    "description": "Local video editing for product demos and short campaigns",
     "homepage": "https://xixihhhh.github.io/clipforge/",
     "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/xixihhhh/clipforge/releases/download/v0.13.2/ClipForge.Setup.0.13.2.exe#/dl.7z",
-            "hash": "b624ada187ff08ac36eea17dcffdd83a3d31ecec1276364554958f59bbfa00cb",
+            "url": "https://github.com/xixihhhh/clipforge/releases/download/v0.13.3/ClipForge.Setup.0.13.3.exe#/dl.7z",
+            "hash": "0384ff7aca110898af9afc71c0bb56c55e333d03149fdd3dd16aae094182994d",
             "pre_install": [
                 "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
                 "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\" -Force -Recurse -ErrorAction SilentlyContinue"
@@ -22,7 +22,7 @@
     ],
     "notes": [
         "ClipForge stores projects, SQLite database, and local renders in %APPDATA%\\ClipForge.",
-        "If Windows SmartScreen prompts on first launch (unsigned open-source build), click 'More info' -> 'Run anyway'."
+        "Check the publisher and SHA-256 against the tagged release. If Windows cannot verify the publisher, stop and review the source."
     ],
     "checkver": {
         "github": "https://github.com/xixihhhh/clipforge"

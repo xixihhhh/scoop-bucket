@@ -1,0 +1,24 @@
+name: Check Windows packages
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check Scoop fields and hashes
+        run: python3 scripts/sync_manifests.py --validate-only
+      - name: Install validation libraries
+        run: python3 -m pip install PyYAML==6.0.3 jsonschema==4.25.1
+      - name: Check Microsoft schemas and GitHub release digests
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/check_windows.py

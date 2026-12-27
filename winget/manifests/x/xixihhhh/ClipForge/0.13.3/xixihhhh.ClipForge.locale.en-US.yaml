@@ -1,0 +1,28 @@
+# Created with xixihhhh Studio release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+
+PackageIdentifier: xixihhhh.ClipForge
+PackageVersion: 0.13.3
+PackageLocale: en-US
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/
+PublisherSupportUrl: https://github.com/xixihhhh/clipforge/issues
+PackageName: ClipForge
+PackageUrl: https://xixihhhh.github.io/clipforge/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/clipforge/blob/main/LICENSE
+ShortDescription: Local video editing for product demos and short campaigns.
+Description: >-
+  Start with product photos or a shot manifest. Assemble a vertical edit, preview variants and export an editable draft. Connecting a model provider may incur charges.
+Moniker: clipforge
+Tags:
+- ai
+- video
+- ffmpeg
+- ecommerce
+- short-video
+- local-first
+- open-source
+ReleaseNotesUrl: https://github.com/xixihhhh/clipforge/releases/tag/v0.13.3
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

@@ -1,69 +1,53 @@
-# Scoop Bucket for xixihhhh Studio (`xixihhhh/scoop-bucket`)
+# xixihhhh Studio · Scoop bucket
 
-Official [Scoop](https://scoop.sh) bucket (plus ready-to-submit [WinGet](./winget/) manifests) for Windows CLI tools and desktop apps by [xixihhhh](https://github.com/xixihhhh) ([Studio Hub](https://xixihhhh.github.io/)).
+[Studio](https://xixihhhh.github.io/) · [中文目录](https://xixihhhh.github.io/zh.html) · [Homebrew for macOS and Linux](https://github.com/xixihhhh/homebrew-tap) · [WinGet templates](winget/README.md)
 
-[xixihhhh 开源工具矩阵](https://xixihhhh.github.io/zh.html)的官方 Windows Scoop 仓库（附即用 WinGet 清单模板）。
-
----
-
-## Available Apps / 包含应用
-
-| Manifest | Application | Packaging | Version | License |
-| :--- | :--- | :--- | :--- | :--- |
-| `muxgate` | **[MuxGate](https://github.com/xixihhhh/muxgate)** | Single-binary CLI ZIP (`windows_amd64.zip` + `windows_arm64.zip`) | `0.3.0` | MIT |
-| `hotclip` | **[HotClip](https://github.com/xixihhhh/hotclip)** | Official Portable ZIP (`HotClip-0.39.0-win-x64.zip`) | `0.39.0` | AGPL-3.0 |
-| `clipforge` | **[ClipForge](https://github.com/xixihhhh/clipforge)** | Extracted Electron NSIS (`ClipForge.Setup.0.13.2.exe`) | `0.13.2` | AGPL-3.0 |
-
-> Looking for **[Dramake](https://github.com/xixihhhh/ai-short-drama-skill)** (AI short-drama director skill)? Install it via `npx skills add xixihhhh/ai-short-drama-skill --skill dramake-en` (or `--skill dramake` for Chinese).
-> macOS & Linux users can install MuxGate, MCPTape, UIProof, CutBridge, ClipForge, and HotClip via **[xixihhhh/homebrew-tap](https://github.com/xixihhhh/homebrew-tap)**.
-
----
-
-## Quick Install / 快速安装
+Install [Scoop](https://scoop.sh/) first. Add this bucket once in PowerShell, then choose the packages you need.
 
 ```powershell
-# Add the bucket / 添加仓库
 scoop bucket add xixihhhh https://github.com/xixihhhh/scoop-bucket
-
-# Install MuxGate CLI and/or Desktop Apps / 安装命令行工具或桌面应用
 scoop install xixihhhh/muxgate
-scoop install xixihhhh/hotclip
 scoop install xixihhhh/clipforge
+scoop install xixihhhh/hotclip
 ```
 
-### Upgrade / 升级
+## Packages · 安装包
+
+| Manifest | Release | Windows build |
+| --- | --- | --- |
+| [muxgate](bucket/muxgate.json) | [0.4.0](https://github.com/xixihhhh/muxgate/releases/tag/v0.4.0) | CLI ZIP · x64 and ARM64 |
+| [clipforge](bucket/clipforge.json) | [0.13.3](https://github.com/xixihhhh/clipforge/releases/tag/v0.13.3) | Scoop extracts `ClipForge.Setup.0.13.3.exe` · x64 |
+| [hotclip](bucket/hotclip.json) | [0.39.1](https://github.com/xixihhhh/hotclip/releases/tag/v0.39.1) | Portable ZIP `HotClip-0.39.1-win-x64.zip` · x64 |
+
+For a local mock request, start `muxgate serve --mode dry-run`. Configuring live providers can send data to an external service and incur fees.
+
+先用模拟模式验证请求和缓存，再接入真实服务。Scoop 的 HotClip 使用便携 ZIP，WinGet 模板引用安装版 EXE。两个文件的 SHA-256 不同，核对时请看清文件名和架构。
+
+## Verify a manual download · 手动核验
+
+The manifests pin SHA-256 values for the original release files. ClipForge's `#/dl.7z` is a local extraction hint. Compare the digest of the original EXE. In the download folder, run the commands for your file.
+
+```powershell
+Get-FileHash .\muxgate_0.4.0_windows_amd64.zip -Algorithm SHA256
+Get-FileHash .\muxgate_0.4.0_windows_arm64.zip -Algorithm SHA256
+Get-FileHash .\ClipForge.Setup.0.13.3.exe -Algorithm SHA256
+Get-FileHash .\HotClip-0.39.1-win-x64.zip -Algorithm SHA256
+Get-AuthenticodeSignature .\ClipForge.Setup.0.13.3.exe
+```
+
+[ClipForge](https://github.com/xixihhhh/clipforge/blob/v0.13.3/.github/workflows/release.yml) and [HotClip](https://github.com/xixihhhh/hotclip/blob/v0.39.1/README.md) describe their Windows builds as unsigned. [File hashes](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash) establish byte consistency with a trusted reference. [Authenticode](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-authenticodesignature) reports the signature status of a supported file.
+
+两款桌面应用的 Windows 构建未提供已验证的发行者签名。如果摘要不一致，停止安装。遇到 SmartScreen 警告，请先核对来源和签名，再决定是否继续。请勿把摘要一致当作安全保证。
+
+## Maintenance · 维护
 
 ```powershell
 scoop update
 scoop update muxgate hotclip clipforge
 ```
 
-### Uninstall / 卸载
+To remove an installed package, for example MuxGate, run `scoop uninstall muxgate`.
 
-```powershell
-scoop uninstall muxgate hotclip clipforge
-```
+The [sync workflow](.github/workflows/sync-releases.yml) follows upstream releases for [Scoop manifests](scripts/sync_manifests.py). The [checks](.github/workflows/ci.yml) validate manifest fields, compare hashes with published GitHub assets and check the Windows templates against their Microsoft schemas. The versioned WinGet files are maintained separately. They do not indicate acceptance by Microsoft's repository.
 
----
-
-## Windows SmartScreen Note / 首次启动提示
-
-Desktop applications (`HotClip` & `ClipForge`) are open-source community builds and do not yet use a commercial EV Authenticode certificate (SignPath Foundation application in progress). If Windows Defender SmartScreen shows a warning on first launch, click **"More info" → "Run anyway"**.
-
-两款桌面端均为开源自构建版本，尚未签名（正在申请 SignPath 免费开源代码签名）。如首次启动弹出 Windows SmartScreen 提示，点击「更多信息」→「仍要运行」即可。
-
----
-
-## WinGet Manifests / WinGet 提交模板
-
-Ready-to-submit `microsoft/winget-pkgs` v1.6.0 manifests and submission instructions are included under [`winget/`](./winget/README.md).
-
----
-
-## Automatic Release Sync / 自动版本同步
-
-This bucket runs [`.github/workflows/sync-releases.yml`](./.github/workflows/sync-releases.yml) daily (and via manual dispatch) using [`scripts/sync_manifests.py`](./scripts/sync_manifests.py) to read the latest GitHub Release versions and official SHA256 digests from `xixihhhh/muxgate`, `xixihhhh/clipforge`, and `xixihhhh/hotclip`, validate JSON schemas, and commit updates automatically.
-
-## License
-
-Bucket manifests and sync scripts in this repository are licensed under the [MIT License](./LICENSE). Each installed application remains governed by its own upstream license (MIT for MuxGate; AGPL-3.0 for ClipForge and HotClip).
+The bucket definitions and scripts are [MIT licensed](LICENSE). MuxGate uses MIT. ClipForge and HotClip use AGPL-3.0-only.

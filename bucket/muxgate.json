@@ -1,16 +1,16 @@
 {
-    "version": "0.3.0",
-    "description": "Open-source single-binary async multimodal media gateway for AI video, image & audio models — with OpenAI /v1/images/generations proxy, SHA-256 cache, auto-mirror vault, hard USD budget guard, VCR replay & native MCP",
+    "version": "0.4.0",
+    "description": "Media job gateway with a local dry run, project-level request deduplication, cache and estimated budget checks",
     "homepage": "https://xixihhhh.github.io/muxgate/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/xixihhhh/muxgate/releases/download/v0.3.0/muxgate_0.3.0_windows_amd64.zip",
-            "hash": "16824e955a6826206b903c3f3b69ae9a0c0b35f10ab8a88e76c6c6d0c21f09ea"
+            "url": "https://github.com/xixihhhh/muxgate/releases/download/v0.4.0/muxgate_0.4.0_windows_amd64.zip",
+            "hash": "899b02cfef3f14533d0806a1dfddc8f2a112f89968af8e4a1bb90a1037ddd387"
         },
         "arm64": {
-            "url": "https://github.com/xixihhhh/muxgate/releases/download/v0.3.0/muxgate_0.3.0_windows_arm64.zip",
-            "hash": "cdffdea1bf3ede331f2be6f05aee8e49cf759b61541dd895fdfcfc81f9365f9f"
+            "url": "https://github.com/xixihhhh/muxgate/releases/download/v0.4.0/muxgate_0.4.0_windows_arm64.zip",
+            "hash": "0c73d84bd84772c50e52bee2f3377e50c0288b75f57b953c56af9a4c07b70571"
         }
     },
     "bin": "muxgate.exe",

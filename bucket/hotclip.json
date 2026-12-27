@@ -1,12 +1,12 @@
 {
-    "version": "0.39.0",
+    "version": "0.39.1",
     "description": "Local-first open-source AI highlight clipper for podcasts, livestreams, and long videos",
     "homepage": "https://xixihhhh.github.io/hotclip/",
     "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/xixihhhh/hotclip/releases/download/v0.39.0/HotClip-0.39.0-win-x64.zip",
-            "hash": "ba16803f2caf5ef1d0b89e17cac7b82087b769db4ad6766b1c7a1e519f6ba520"
+            "url": "https://github.com/xixihhhh/hotclip/releases/download/v0.39.1/HotClip-0.39.1-win-x64.zip",
+            "hash": "c9652ec50130a6b883573aa1ec18b67500f67fe636cf7b9d57cd82c805c3f3d5"
         }
     },
     "bin": "HotClip.exe",
@@ -18,7 +18,7 @@
     ],
     "notes": [
         "HotClip stores projects, local ASR models, and settings in %APPDATA%\\HotClip.",
-        "If Windows SmartScreen prompts on first launch (unsigned open-source build), click 'More info' -> 'Run anyway'."
+        "Check the publisher and SHA-256 against the tagged release. If Windows cannot verify the publisher, stop and review the source."
     ],
     "checkver": {
         "github": "https://github.com/xixihhhh/hotclip"

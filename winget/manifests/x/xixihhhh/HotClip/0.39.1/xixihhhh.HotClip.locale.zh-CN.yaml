@@ -1,0 +1,19 @@
+# Created with xixihhhh Studio release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.locale.1.6.0.schema.json
+
+PackageIdentifier: xixihhhh.HotClip
+PackageVersion: 0.39.1
+PackageLocale: zh-CN
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/zh.html
+PublisherSupportUrl: https://github.com/xixihhhh/hotclip/issues
+PackageName: HotClip
+PackageUrl: https://xixihhhh.github.io/hotclip/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/hotclip/blob/main/LICENSE
+ShortDescription: 播客、直播回放与长视频的本地切片工具。
+Description: >-
+  结合字幕和聊天记录检查候选片段，调整选段后导出带字幕的短片或可编辑时间线。本地转写需要模型，可选外部服务可能产生费用。
+ReleaseNotesUrl: https://github.com/xixihhhh/hotclip/releases/tag/v0.39.1
+ManifestType: locale
+ManifestVersion: 1.6.0
