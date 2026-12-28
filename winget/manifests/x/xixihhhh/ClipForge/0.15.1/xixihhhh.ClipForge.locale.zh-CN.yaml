@@ -1,0 +1,19 @@
+# Created with xixihhhh Studio release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.locale.1.28.0.schema.json
+
+PackageIdentifier: xixihhhh.ClipForge
+PackageVersion: 0.15.1
+PackageLocale: zh-CN
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/zh.html
+PublisherSupportUrl: https://github.com/xixihhhh/clipforge/issues
+PackageName: ClipForge
+PackageUrl: https://xixihhhh.github.io/clipforge/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/clipforge/blob/v0.15.1/LICENSE
+ShortDescription: 面向商品演示和短视频制作的本地编辑工具。
+Description: >-
+  从商品、软件发布或播客示例开始，修改字幕与草稿。口播和画面文字需人工复核，重链素材后再导出视频。可选的 OpenRouter 生图、视频和配音服务可能收费。
+ReleaseNotesUrl: https://github.com/xixihhhh/clipforge/releases/tag/v0.15.1
+ManifestType: locale
+ManifestVersion: 1.28.0
