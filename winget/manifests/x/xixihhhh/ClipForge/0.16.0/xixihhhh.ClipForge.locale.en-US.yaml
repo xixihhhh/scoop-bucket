@@ -1,0 +1,28 @@
+# Created with xixihhhh Studio release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultlocale.1.28.0.schema.json
+
+PackageIdentifier: xixihhhh.ClipForge
+PackageVersion: 0.16.0
+PackageLocale: en-US
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/
+PublisherSupportUrl: https://github.com/xixihhhh/clipforge/issues
+PackageName: ClipForge
+PackageUrl: https://xixihhhh.github.io/clipforge/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/clipforge/blob/v0.16.0/LICENSE
+ShortDescription: Local video editing for product demos and short campaigns.
+Description: >-
+  Remix a product, software launch or podcast example. Caption changes leave the original voice and burnt-in text intact. Listen for old prices, verify linked media in the portable ZIP and export a fresh video. Optional image, video and voice services through OpenRouter may incur charges.
+Moniker: clipforge
+Tags:
+- ai
+- video
+- ffmpeg
+- ecommerce
+- short-video
+- local-first
+- open-source
+ReleaseNotesUrl: https://github.com/xixihhhh/clipforge/releases/tag/v0.16.0
+ManifestType: defaultLocale
+ManifestVersion: 1.28.0
