@@ -1,12 +1,12 @@
 {
-    "version": "0.42.0",
+    "version": "0.42.1",
     "description": "Local-first open-source AI highlight clipper for podcasts, livestreams, and long videos",
     "homepage": "https://xixihhhh.github.io/hotclip/",
     "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/xixihhhh/hotclip/releases/download/v0.42.0/HotClip-0.42.0-win-x64.zip",
-            "hash": "78012a5fd30a3cb1826ae8b2ae9e547ef2e20529a8f2ca4e3e7d8636db5fef06"
+            "url": "https://github.com/xixihhhh/hotclip/releases/download/v0.42.1/HotClip-0.42.1-win-x64.zip",
+            "hash": "14aff9a34333eba870f4a6d0a3b81b0c9cfd4e87e3ccd0fa33628001192c15c6"
         }
     },
     "bin": "HotClip.exe",

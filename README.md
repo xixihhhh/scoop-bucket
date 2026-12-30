@@ -18,8 +18,8 @@ scoop install xixihhhh/hotclip
 | Manifest | Release | Windows build |
 | --- | --- | --- |
 | [muxgate](bucket/muxgate.json) | [0.6.0](https://github.com/xixihhhh/muxgate/releases/tag/v0.6.0) | CLI ZIP · x64 and ARM64 |
-| [clipforge](bucket/clipforge.json) | [0.16.0](https://github.com/xixihhhh/clipforge/releases/tag/v0.16.0) | Scoop extracts `ClipForge.Setup.0.16.0.exe` · x64 |
-| [hotclip](bucket/hotclip.json) | [0.42.0](https://github.com/xixihhhh/hotclip/releases/tag/v0.42.0) | Portable ZIP `HotClip-0.42.0-win-x64.zip` · x64 |
+| [clipforge](bucket/clipforge.json) | [0.17.0](https://github.com/xixihhhh/clipforge/releases/tag/v0.17.0) | Scoop extracts `ClipForge.Setup.0.17.0.exe` · x64 |
+| [hotclip](bucket/hotclip.json) | [0.42.1](https://github.com/xixihhhh/hotclip/releases/tag/v0.42.1) | Portable ZIP `HotClip-0.42.1-win-x64.zip` · x64 |
 
 For a local mock request, start `muxgate serve --mode dry-run`. Configuring live providers can send data to an external service and incur fees.
 
@@ -32,14 +32,14 @@ The manifests pin SHA-256 values for the original release files. ClipForge's `#/
 ```powershell
 Get-FileHash .\muxgate_0.6.0_windows_amd64.zip -Algorithm SHA256
 Get-FileHash .\muxgate_0.6.0_windows_arm64.zip -Algorithm SHA256
-Get-FileHash .\ClipForge.Setup.0.16.0.exe -Algorithm SHA256
-Get-FileHash .\HotClip-0.42.0-win-x64.zip -Algorithm SHA256
-Get-FileHash .\HotClip-0.42.0-win-x64.exe -Algorithm SHA256
-Get-AuthenticodeSignature .\ClipForge.Setup.0.16.0.exe
-Get-AuthenticodeSignature .\HotClip-0.42.0-win-x64.exe
+Get-FileHash .\ClipForge.Setup.0.17.0.exe -Algorithm SHA256
+Get-FileHash .\HotClip-0.42.1-win-x64.zip -Algorithm SHA256
+Get-FileHash .\HotClip-0.42.1-win-x64.exe -Algorithm SHA256
+Get-AuthenticodeSignature .\ClipForge.Setup.0.17.0.exe
+Get-AuthenticodeSignature .\HotClip-0.42.1-win-x64.exe
 ```
 
-[ClipForge](https://github.com/xixihhhh/clipforge/blob/v0.16.0/.github/workflows/release.yml) and [HotClip](https://github.com/xixihhhh/hotclip/blob/v0.42.0/README.md) describe their Windows builds as unsigned. [File hashes](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash) establish byte consistency with a trusted reference. [Authenticode](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-authenticodesignature) reports the signature status of a supported file.
+[ClipForge](https://github.com/xixihhhh/clipforge/blob/v0.17.0/.github/workflows/release.yml) and [HotClip](https://github.com/xixihhhh/hotclip/blob/v0.42.1/README.md) describe their Windows builds as unsigned. [File hashes](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash) establish byte consistency with a trusted reference. [Authenticode](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-authenticodesignature) reports the signature status of a supported file.
 
 两款桌面应用的 Windows 构建未提供已验证的发行者签名。如果摘要不一致，停止安装。遇到 SmartScreen 警告，请停止安装并核对来源和签名。请勿把摘要一致当作安全保证。
 
