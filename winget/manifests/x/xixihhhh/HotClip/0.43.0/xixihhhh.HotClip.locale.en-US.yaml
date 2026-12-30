@@ -1,0 +1,28 @@
+# Created with xixihhhh Studio release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultlocale.1.28.0.schema.json
+
+PackageIdentifier: xixihhhh.HotClip
+PackageVersion: 0.43.0
+PackageLocale: en-US
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/
+PublisherSupportUrl: https://github.com/xixihhhh/hotclip/issues
+PackageName: HotClip
+PackageUrl: https://xixihhhh.github.io/hotclip/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/hotclip/blob/v0.43.0/LICENSE
+ShortDescription: Local highlight editing for podcasts, streams and long videos.
+Description: >-
+  Use presets for weekly recaps, two-speaker podcasts, gaming picture-in-picture and course chapters. Apply bilingual optical line wrapping with CPS checks across ASS, SRT and WebVTT, and run two-pass EBU R128 loudness mastering with voice-envelope BGM auto-ducking. Keep cuts fixed during caption fixes and verify fresh approvals on new footage.
+Moniker: hotclip
+Tags:
+- ai
+- video
+- clipping
+- opus-clip-alternative
+- ffmpeg
+- local-first
+- open-source
+ReleaseNotesUrl: https://github.com/xixihhhh/hotclip/releases/tag/v0.43.0
+ManifestType: defaultLocale
+ManifestVersion: 1.28.0

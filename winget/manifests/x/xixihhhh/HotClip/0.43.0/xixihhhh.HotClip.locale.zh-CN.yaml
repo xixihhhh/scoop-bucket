@@ -1,0 +1,19 @@
+# Created with xixihhhh Studio release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.locale.1.28.0.schema.json
+
+PackageIdentifier: xixihhhh.HotClip
+PackageVersion: 0.43.0
+PackageLocale: zh-CN
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/zh.html
+PublisherSupportUrl: https://github.com/xixihhhh/hotclip/issues
+PackageName: HotClip
+PackageUrl: https://xixihhhh.github.io/hotclip/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/hotclip/blob/v0.43.0/LICENSE
+ShortDescription: 播客、直播回放与长视频的本地切片工具。
+Description: >-
+  内置周报、双人播客、游戏画中画与课程章节配方，支持中英双语字幕光学断行排版与 CPS 阅读速率校对（导出 ASS/SRT/WebVTT），以及真两遍 EBU R128 响度母带与人声包络 BGM 自动避让。同源校字保留剪点，换片源后需重新选段并独立审片。
+ReleaseNotesUrl: https://github.com/xixihhhh/hotclip/releases/tag/v0.43.0
+ManifestType: locale
+ManifestVersion: 1.28.0

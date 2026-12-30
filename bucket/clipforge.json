@@ -1,12 +1,12 @@
 {
-    "version": "0.17.0",
+    "version": "0.18.0",
     "description": "Local video editing for product demos and short campaigns",
     "homepage": "https://xixihhhh.github.io/clipforge/",
     "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/xixihhhh/clipforge/releases/download/v0.17.0/ClipForge.Setup.0.17.0.exe#/dl.7z",
-            "hash": "16deb906162ad7ec45ba33ad715f644a1315aacae7252614b7ee3a7247786cb3",
+            "url": "https://github.com/xixihhhh/clipforge/releases/download/v0.18.0/ClipForge.Setup.0.18.0.exe#/dl.7z",
+            "hash": "60ad3b79b04a3b2dbcb781c664ef969c6043d1e26e63d58a6735810cf9fddd15",
             "pre_install": [
                 "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
                 "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\" -Force -Recurse -ErrorAction SilentlyContinue"

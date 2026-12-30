@@ -1,0 +1,28 @@
+# Created with xixihhhh Studio release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultlocale.1.28.0.schema.json
+
+PackageIdentifier: xixihhhh.ClipForge
+PackageVersion: 0.18.0
+PackageLocale: en-US
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/
+PublisherSupportUrl: https://github.com/xixihhhh/clipforge/issues
+PackageName: ClipForge
+PackageUrl: https://xixihhhh.github.io/clipforge/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/clipforge/blob/v0.18.0/LICENSE
+ShortDescription: Local video editing for product demos and short campaigns.
+Description: >-
+  Remix a product, software launch or podcast example locally. Run deterministic FFmpeg export QC for black frames, tail freezes, loudness and platform safe zones, export OTIO 0.18, FCPXML 1.10 and Premiere xmeml v4 packages with portable relink checks, and preflight provider payloads in an offline zero-spend sandbox before enabling optional paid services.
+Moniker: clipforge
+Tags:
+- ai
+- video
+- ffmpeg
+- ecommerce
+- short-video
+- local-first
+- open-source
+ReleaseNotesUrl: https://github.com/xixihhhh/clipforge/releases/tag/v0.18.0
+ManifestType: defaultLocale
+ManifestVersion: 1.28.0

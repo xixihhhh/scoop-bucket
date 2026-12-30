@@ -1,0 +1,19 @@
+# Created with xixihhhh Studio release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.locale.1.28.0.schema.json
+
+PackageIdentifier: xixihhhh.ClipForge
+PackageVersion: 0.18.0
+PackageLocale: zh-CN
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/zh.html
+PublisherSupportUrl: https://github.com/xixihhhh/clipforge/issues
+PackageName: ClipForge
+PackageUrl: https://xixihhhh.github.io/clipforge/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/clipforge/blob/v0.18.0/LICENSE
+ShortDescription: 面向商品演示和短视频制作的本地编辑工具。
+Description: >-
+  本地修改字幕与草稿，内建基于 FFmpeg 的出片硬质检网关（检测黑帧、尾段冻结、响度削波与平台安全区）并支持一键本地修复，直出 OTIO 0.18、FCPXML 1.10 与 Premiere xmeml v4 便携回链工程包，并在设置页提供零外网 Provider 离线沙箱预检。
+ReleaseNotesUrl: https://github.com/xixihhhh/clipforge/releases/tag/v0.18.0
+ManifestType: locale
+ManifestVersion: 1.28.0
