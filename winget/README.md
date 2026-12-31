@@ -6,8 +6,8 @@ These are versioned multi-file templates for review. New submissions use [manife
 
 | Package | Version directory | Installer |
 | --- | --- | --- |
-| xixihhhh.ClipForge | [0.18.0](manifests/x/xixihhhh/ClipForge/0.18.0/) | `ClipForge.Setup.0.18.0.exe` |
-| xixihhhh.HotClip | [0.43.0](manifests/x/xixihhhh/HotClip/0.43.0/) | `HotClip-0.43.0-win-x64.exe` |
+| xixihhhh.ClipForge | [0.19.0](manifests/x/xixihhhh/ClipForge/0.19.0/) | `ClipForge.Setup.0.19.0.exe` |
+| xixihhhh.HotClip | [0.43.1](manifests/x/xixihhhh/HotClip/0.43.1/) | `HotClip-0.43.1-win-x64.exe` |
 
 The latest templates use x64 NSIS installers. Keep every older directory intact for comparison. Copy the EXE digest from the tagged release for each new version. The HotClip Scoop manifest uses a separate ZIP with its own digest.
 
@@ -16,8 +16,8 @@ The latest templates use x64 NSIS installers. Keep every older directory intact 
 On Windows, run [winget validate](https://learn.microsoft.com/en-us/windows/package-manager/winget/validate) from this directory with the Windows Package Manager installed.
 
 ```powershell
-winget validate --manifest .\manifests\x\xixihhhh\ClipForge\0.18.0
-winget validate --manifest .\manifests\x\xixihhhh\HotClip\0.43.0
+winget validate --manifest .\manifests\x\xixihhhh\ClipForge\0.19.0
+winget validate --manifest .\manifests\x\xixihhhh\HotClip\0.43.1
 ```
 
 The [repository checks](../scripts/check_windows.py) validate the four documents per version against the Microsoft schemas and compare installer URLs and SHA-256 values with the GitHub release API. They do not run or install the applications. Check Microsoft's current contribution requirements separately before proposing any submission.
