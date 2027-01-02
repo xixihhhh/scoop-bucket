@@ -1,0 +1,19 @@
+# Created with xixihhhh Studio release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.locale.1.28.0.schema.json
+
+PackageIdentifier: xixihhhh.ClipForge
+PackageVersion: 0.20.1
+PackageLocale: zh-CN
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/zh.html
+PublisherSupportUrl: https://github.com/xixihhhh/clipforge/issues
+PackageName: ClipForge
+PackageUrl: https://xixihhhh.github.io/clipforge/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/clipforge/blob/v0.20.1/LICENSE
+ShortDescription: 面向商品演示和短视频制作的本地编辑工具。
+Description: >-
+  本地修改字幕与草稿，补齐全部 46/46 个 MCP 2026 工具标准 annotations 与官方插件目录就绪的 512x512 品牌图标；完整保留与 CutBridge 互通的可逆非破坏性 Timeline Patch v1 时间线补丁、镜头级 C2PA 2.1 商用许可血统审计包及确定性 SHA-256 验真、IPv6/IPv4 映射地址 SSRF 防护、FFmpeg 出片质检、便携 NLE 导出与 2027-01 一线视频模型离线沙箱。
+ReleaseNotesUrl: https://github.com/xixihhhh/clipforge/releases/tag/v0.20.1
+ManifestType: locale
+ManifestVersion: 1.28.0
