@@ -1,0 +1,19 @@
+# Created with xixihhhh Studio release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.locale.1.28.0.schema.json
+
+PackageIdentifier: xixihhhh.ClipForge
+PackageVersion: 0.20.0
+PackageLocale: zh-CN
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/zh.html
+PublisherSupportUrl: https://github.com/xixihhhh/clipforge/issues
+PackageName: ClipForge
+PackageUrl: https://xixihhhh.github.io/clipforge/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/clipforge/blob/v0.20.0/LICENSE
+ShortDescription: 面向商品演示和短视频制作的本地编辑工具。
+Description: >-
+  本地修改字幕与草稿，支持与 CutBridge 互通的可逆非破坏性 Timeline Patch v1 时间线补丁协议、镜头级 C2PA 2.1 商用许可血统审计包及确定性 SHA-256 验真，加固 IPv6/IPv4 映射地址 SSRF 防护；内建 FFmpeg 出片质检与便携 NLE 导出，并在零外网沙箱覆盖 2027-01 一线视频模型（新增 Lightricks LTX-2.5 Fast/Pro，含阿里 HappyWan 45s/70 参考、Seedance 2.6、MAGI-2.5/2、Muse Video 2、Wan 3.0、Veo 3.1、Vidu Q3）。
+ReleaseNotesUrl: https://github.com/xixihhhh/clipforge/releases/tag/v0.20.0
+ManifestType: locale
+ManifestVersion: 1.28.0
