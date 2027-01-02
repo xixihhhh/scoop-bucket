@@ -1,0 +1,29 @@
+# Created with xixihhhh Studio release template
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultlocale.1.28.0.schema.json
+
+PackageIdentifier: xixihhhh.HotClip
+PackageVersion: 0.44.0
+PackageLocale: en-US
+Publisher: xixihhhh
+PublisherUrl: https://xixihhhh.github.io/
+PublisherSupportUrl: https://github.com/xixihhhh/hotclip/issues
+PackageName: HotClip
+PackageUrl: https://xixihhhh.github.io/hotclip/
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/xixihhhh/hotclip/blob/v0.44.0/LICENSE
+ShortDescription: Local multi-cam podcast director and highlight editor.
+Description: >-
+  Open-source local Descript multi-cam workstation and highlight editor. Ships frequency-domain GCC-PHAT multi-cam audio auto-sync (2-6 angles), Active-Speaker Auto-Director with J-cut pre-roll and crosstalk wide cuts, text-driven multi-cam ripple editing with filler auto-cut and 25ms audio crossfades, CutStudio/CutBridge/BeatDeck export, bilingual optical line wrapping, two-pass EBU R128 loudness mastering, IPv6/IPv4-mapped SSRF hardening, and 20/20 fully annotated MCP 2026 tools.
+Moniker: hotclip
+Tags:
+- ai
+- video
+- clipping
+- multicam
+- podcast
+- ffmpeg
+- local-first
+- open-source
+ReleaseNotesUrl: https://github.com/xixihhhh/hotclip/releases/tag/v0.44.0
+ManifestType: defaultLocale
+ManifestVersion: 1.28.0

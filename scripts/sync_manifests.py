@@ -60,6 +60,28 @@ TARGETS: List[Dict[str, Any]] = [
             },
         },
     },
+    {
+        "manifest": "dubforge",
+        "repo": "xixihhhh/dubforge",
+        "checksums_asset": "SHA256SUMS.txt",
+        "architectures": {
+            "64bit": {
+                "asset_template": "dubforge-{version}.tgz",
+                "url_suffix": "",
+            },
+        },
+    },
+    {
+        "manifest": "orbitreel",
+        "repo": "xixihhhh/orbitreel",
+        "checksums_asset": "SHA256SUMS.txt",
+        "architectures": {
+            "64bit": {
+                "asset_template": "orbitreel-{version}.tgz",
+                "url_suffix": "",
+            },
+        },
+    },
 ]
 
 

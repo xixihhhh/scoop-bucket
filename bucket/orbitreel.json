@@ -1,0 +1,36 @@
+{
+    "version": "0.1.0",
+    "description": "Open-source zero-Blender 3D product launch & keyframe camera choreography studio with WebGL2 PBR stage, FFmpeg MP4/Alpha WebM & 10 MCP tools",
+    "homepage": "https://xixihhhh.github.io/orbitreel/",
+    "license": "MIT",
+    "depends": [
+        "nodejs",
+        "ffmpeg"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/xixihhhh/orbitreel/releases/download/v0.1.0/orbitreel-0.1.0.tgz",
+            "hash": "9995848399568faa0a86602bd8619e1434572065f486959b87d74b1a3b692c5b",
+            "extract_dir": "package"
+        }
+    },
+    "pre_install": "Set-Content -Path \"$dir\\orbitreel.cmd\" -Value '@node \"%~dp0bin\\orbitreel.js\" %*' -Encoding ASCII",
+    "bin": "orbitreel.cmd",
+    "notes": [
+        "Run 'orbitreel --version' or 'orbitreel presets --json' to verify installation.",
+        "Run 'orbitreel demo' in a fresh directory to render a 3D product launch MP4, or 'orbitreel mcp' to start the 10-tool stdio MCP server."
+    ],
+    "checkver": {
+        "github": "https://github.com/xixihhhh/orbitreel"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/xixihhhh/orbitreel/releases/download/v$version/orbitreel-$version.tgz"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/xixihhhh/orbitreel/releases/download/v$version/SHA256SUMS.txt"
+        }
+    }
+}

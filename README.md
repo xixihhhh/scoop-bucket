@@ -11,6 +11,8 @@ scoop bucket add xixihhhh https://github.com/xixihhhh/scoop-bucket
 scoop install xixihhhh/muxgate
 scoop install xixihhhh/clipforge
 scoop install xixihhhh/hotclip
+scoop install xixihhhh/dubforge
+scoop install xixihhhh/orbitreel
 ```
 
 ## Packages · 安装包
@@ -18,8 +20,10 @@ scoop install xixihhhh/hotclip
 | Manifest | Release | Windows build |
 | --- | --- | --- |
 | [muxgate](bucket/muxgate.json) | [0.7.3](https://github.com/xixihhhh/muxgate/releases/tag/v0.7.3) | CLI ZIP · x64 and ARM64 |
-| [clipforge](bucket/clipforge.json) | [0.20.1](https://github.com/xixihhhh/clipforge/releases/tag/v0.20.1) | Scoop extracts `ClipForge.Setup.0.20.1.exe` · x64 |
-| [hotclip](bucket/hotclip.json) | [0.43.3](https://github.com/xixihhhh/hotclip/releases/tag/v0.43.3) | Portable ZIP `HotClip-0.43.3-win-x64.zip` · x64 |
+| [clipforge](bucket/clipforge.json) | [0.20.2](https://github.com/xixihhhh/clipforge/releases/tag/v0.20.2) | Scoop extracts `ClipForge.Setup.0.20.2.exe` · x64 |
+| [hotclip](bucket/hotclip.json) | [0.44.0](https://github.com/xixihhhh/hotclip/releases/tag/v0.44.0) | Portable ZIP `HotClip-0.44.0-win-x64.zip` · x64 |
+| [dubforge](bucket/dubforge.json) | [0.1.0](https://github.com/xixihhhh/dubforge/releases/tag/v0.1.0) | Zero-dep Node CLI & MCP tarball `dubforge-0.1.0.tgz` (requires Node.js + FFmpeg) |
+| [orbitreel](bucket/orbitreel.json) | [0.1.0](https://github.com/xixihhhh/orbitreel/releases/tag/v0.1.0) | Zero-dep Node CLI & MCP tarball `orbitreel-0.1.0.tgz` (requires Node.js + FFmpeg) |
 
 For a local mock request, start `muxgate serve --mode dry-run`. Configuring live providers can send data to an external service and incur fees.
 
@@ -32,14 +36,16 @@ The manifests pin SHA-256 values for the original release files. ClipForge's `#/
 ```powershell
 Get-FileHash .\muxgate_0.7.3_windows_amd64.zip -Algorithm SHA256
 Get-FileHash .\muxgate_0.7.3_windows_arm64.zip -Algorithm SHA256
-Get-FileHash .\ClipForge.Setup.0.20.1.exe -Algorithm SHA256
-Get-FileHash .\HotClip-0.43.3-win-x64.zip -Algorithm SHA256
-Get-FileHash .\HotClip-0.43.3-win-x64.exe -Algorithm SHA256
-Get-AuthenticodeSignature .\ClipForge.Setup.0.20.1.exe
-Get-AuthenticodeSignature .\HotClip-0.43.3-win-x64.exe
+Get-FileHash .\ClipForge.Setup.0.20.2.exe -Algorithm SHA256
+Get-FileHash .\HotClip-0.44.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\HotClip-0.44.0-win-x64.exe -Algorithm SHA256
+Get-FileHash .\dubforge-0.1.0.tgz -Algorithm SHA256
+Get-FileHash .\orbitreel-0.1.0.tgz -Algorithm SHA256
+Get-AuthenticodeSignature .\ClipForge.Setup.0.20.2.exe
+Get-AuthenticodeSignature .\HotClip-0.44.0-win-x64.exe
 ```
 
-[ClipForge](https://github.com/xixihhhh/clipforge/blob/v0.20.1/.github/workflows/release.yml) and [HotClip](https://github.com/xixihhhh/hotclip/blob/v0.43.3/README.md) describe their Windows builds as unsigned. [File hashes](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash) establish byte consistency with a trusted reference. [Authenticode](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-authenticodesignature) reports the signature status of a supported file.
+[ClipForge](https://github.com/xixihhhh/clipforge/blob/v0.20.2/.github/workflows/release.yml) and [HotClip](https://github.com/xixihhhh/hotclip/blob/v0.44.0/README.md) describe their Windows builds as unsigned. [File hashes](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash) establish byte consistency with a trusted reference. [Authenticode](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-authenticodesignature) reports the signature status of a supported file.
 
 两款桌面应用的 Windows 构建未提供已验证的发行者签名。如果摘要不一致，停止安装。遇到 SmartScreen 警告，请停止安装并核对来源和签名。请勿把摘要一致当作安全保证。
 
@@ -47,11 +53,11 @@ Get-AuthenticodeSignature .\HotClip-0.43.3-win-x64.exe
 
 ```powershell
 scoop update
-scoop update muxgate hotclip clipforge
+scoop update muxgate hotclip clipforge dubforge orbitreel
 ```
 
 To remove an installed package, for example MuxGate, run `scoop uninstall muxgate`.
 
 The [sync workflow](.github/workflows/sync-releases.yml) follows upstream releases for [Scoop manifests](scripts/sync_manifests.py). The [checks](.github/workflows/ci.yml) validate manifest fields, compare hashes with published GitHub assets and check the Windows templates against their Microsoft schemas. The versioned WinGet files are maintained separately. They do not indicate acceptance by Microsoft's repository.
 
-The bucket definitions and scripts are [MIT licensed](LICENSE). MuxGate uses MIT. ClipForge and HotClip use AGPL-3.0-only.
+The bucket definitions and scripts are [MIT licensed](LICENSE). MuxGate, DubForge and OrbitReel use MIT. ClipForge and HotClip use AGPL-3.0-only.

@@ -1,0 +1,36 @@
+{
+    "version": "0.1.0",
+    "description": "Open-source local video translation, voice-cloning reference extraction, M&E-preserving dubbing & pluggable lip-sync workstation (10 MCP tools)",
+    "homepage": "https://xixihhhh.github.io/dubforge/",
+    "license": "MIT",
+    "depends": [
+        "nodejs",
+        "ffmpeg"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/xixihhhh/dubforge/releases/download/v0.1.0/dubforge-0.1.0.tgz",
+            "hash": "a69a936378da16a70aa44ec13d0fcee12a99fdf9c5e9f5e409b5aeb55a36cea9",
+            "extract_dir": "package"
+        }
+    },
+    "pre_install": "Set-Content -Path \"$dir\\dubforge.cmd\" -Value '@node \"%~dp0bin\\dubforge.js\" %*' -Encoding ASCII",
+    "bin": "dubforge.cmd",
+    "notes": [
+        "Run 'dubforge --version' or 'dubforge engines --json' to verify Node.js and FFmpeg availability.",
+        "Run 'dubforge demo --to zh' in a fresh directory for a zero-key end-to-end dubbing comparison, or 'dubforge mcp' to start the 10-tool stdio MCP server."
+    ],
+    "checkver": {
+        "github": "https://github.com/xixihhhh/dubforge"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/xixihhhh/dubforge/releases/download/v$version/dubforge-$version.tgz"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/xixihhhh/dubforge/releases/download/v$version/SHA256SUMS.txt"
+        }
+    }
+}
