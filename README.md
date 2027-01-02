@@ -22,8 +22,8 @@ scoop install xixihhhh/orbitreel
 | [muxgate](bucket/muxgate.json) | [0.7.3](https://github.com/xixihhhh/muxgate/releases/tag/v0.7.3) | CLI ZIP · x64 and ARM64 |
 | [clipforge](bucket/clipforge.json) | [0.20.2](https://github.com/xixihhhh/clipforge/releases/tag/v0.20.2) | Scoop extracts `ClipForge.Setup.0.20.2.exe` · x64 |
 | [hotclip](bucket/hotclip.json) | [0.44.0](https://github.com/xixihhhh/hotclip/releases/tag/v0.44.0) | Portable ZIP `HotClip-0.44.0-win-x64.zip` · x64 |
-| [dubforge](bucket/dubforge.json) | [0.1.0](https://github.com/xixihhhh/dubforge/releases/tag/v0.1.0) | Zero-dep Node CLI & MCP tarball `dubforge-0.1.0.tgz` (requires Node.js + FFmpeg) |
-| [orbitreel](bucket/orbitreel.json) | [0.1.0](https://github.com/xixihhhh/orbitreel/releases/tag/v0.1.0) | Zero-dep Node CLI & MCP tarball `orbitreel-0.1.0.tgz` (requires Node.js + FFmpeg) |
+| [dubforge](bucket/dubforge.json) | [0.2.0](https://github.com/xixihhhh/dubforge/releases/tag/v0.2.0) | Zero-dep Node CLI, loopback `dubforge studio` & MCP tarball `dubforge-0.2.0.tgz` (requires Node.js + FFmpeg) |
+| [orbitreel](bucket/orbitreel.json) | [0.2.0](https://github.com/xixihhhh/orbitreel/releases/tag/v0.2.0) | Zero-dep Node CLI, Audio Beat-Sync 3D & loopback `orbitreel studio` tarball `orbitreel-0.2.0.tgz` (requires Node.js + FFmpeg) |
 
 For a local mock request, start `muxgate serve --mode dry-run`. Configuring live providers can send data to an external service and incur fees.
 
@@ -39,8 +39,8 @@ Get-FileHash .\muxgate_0.7.3_windows_arm64.zip -Algorithm SHA256
 Get-FileHash .\ClipForge.Setup.0.20.2.exe -Algorithm SHA256
 Get-FileHash .\HotClip-0.44.0-win-x64.zip -Algorithm SHA256
 Get-FileHash .\HotClip-0.44.0-win-x64.exe -Algorithm SHA256
-Get-FileHash .\dubforge-0.1.0.tgz -Algorithm SHA256
-Get-FileHash .\orbitreel-0.1.0.tgz -Algorithm SHA256
+Get-FileHash .\dubforge-0.2.0.tgz -Algorithm SHA256
+Get-FileHash .\orbitreel-0.2.0.tgz -Algorithm SHA256
 Get-AuthenticodeSignature .\ClipForge.Setup.0.20.2.exe
 Get-AuthenticodeSignature .\HotClip-0.44.0-win-x64.exe
 ```

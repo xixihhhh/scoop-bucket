@@ -1,6 +1,6 @@
 {
-    "version": "0.1.0",
-    "description": "Open-source local video translation, voice-cloning reference extraction, M&E-preserving dubbing & pluggable lip-sync workstation (10 MCP tools)",
+    "version": "0.2.0",
+    "description": "Open-source local video translation, loopback visual workstation (dubforge studio), voice-cloning reference extraction, M&E-preserving dubbing & pluggable lip-sync (10 MCP tools)",
     "homepage": "https://xixihhhh.github.io/dubforge/",
     "license": "MIT",
     "depends": [
@@ -9,8 +9,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/xixihhhh/dubforge/releases/download/v0.1.0/dubforge-0.1.0.tgz",
-            "hash": "a69a936378da16a70aa44ec13d0fcee12a99fdf9c5e9f5e409b5aeb55a36cea9",
+            "url": "https://github.com/xixihhhh/dubforge/releases/download/v0.2.0/dubforge-0.2.0.tgz",
+            "hash": "115fb9b8536fff8f2a4037c8d265e8c8728a69daeaee2a4ed61f6112dddff7cd",
             "extract_dir": "package"
         }
     },
@@ -18,7 +18,7 @@
     "bin": "dubforge.cmd",
     "notes": [
         "Run 'dubforge --version' or 'dubforge engines --json' to verify Node.js and FFmpeg availability.",
-        "Run 'dubforge demo --to zh' in a fresh directory for a zero-key end-to-end dubbing comparison, or 'dubforge mcp' to start the 10-tool stdio MCP server."
+        "Run 'dubforge studio' to launch the local loopback visual workstation, 'dubforge demo --to zh' for an end-to-end dubbing comparison, or 'dubforge mcp' for the 10-tool stdio MCP server."
     ],
     "checkver": {
         "github": "https://github.com/xixihhhh/dubforge"

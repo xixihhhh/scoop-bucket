@@ -1,6 +1,6 @@
 {
-    "version": "0.1.0",
-    "description": "Open-source zero-Blender 3D product launch & keyframe camera choreography studio with WebGL2 PBR stage, FFmpeg MP4/Alpha WebM & 10 MCP tools",
+    "version": "0.2.0",
+    "description": "Open-source zero-Blender 3D product launch & Audio Beat-Sync keyframe camera studio with WebGL2 PBR stage, loopback orbitreel studio, 48kHz stereo MP4/Alpha WebM & 11 MCP tools",
     "homepage": "https://xixihhhh.github.io/orbitreel/",
     "license": "MIT",
     "depends": [
@@ -9,8 +9,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/xixihhhh/orbitreel/releases/download/v0.1.0/orbitreel-0.1.0.tgz",
-            "hash": "9995848399568faa0a86602bd8619e1434572065f486959b87d74b1a3b692c5b",
+            "url": "https://github.com/xixihhhh/orbitreel/releases/download/v0.2.0/orbitreel-0.2.0.tgz",
+            "hash": "4391a5f63bbe9e891de32d6a3183027134edff82cddfcd513fa1a2048a35f536",
             "extract_dir": "package"
         }
     },
@@ -18,7 +18,7 @@
     "bin": "orbitreel.cmd",
     "notes": [
         "Run 'orbitreel --version' or 'orbitreel presets --json' to verify installation.",
-        "Run 'orbitreel demo' in a fresh directory to render a 3D product launch MP4, or 'orbitreel mcp' to start the 10-tool stdio MCP server."
+        "Run 'orbitreel studio' to launch the local loopback 3D workstation, 'orbitreel demo' to render a sound-on 3D product launch MP4, or 'orbitreel mcp' to start the 11-tool stdio MCP server."
     ],
     "checkver": {
         "github": "https://github.com/xixihhhh/orbitreel"
